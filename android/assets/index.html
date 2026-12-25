@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coding App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#070b16;color:#eef2ff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(500px 300px at 15% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(500px 320px at 90% 10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(600px 400px at 50% 110%,rgba(163,230,53,.10),transparent 60%);pointer-events:none}
+.wrap{position:relative;max-width:860px;margin:auto;padding:20px 16px 110px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:40px;margin:8px 0 2px}h1 span{color:#a3e635}
+.sub{color:#9aa7c7;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:1px solid #263154;background:#101830;border-radius:20px;padding:18px;text-align:left;color:#fff;font:inherit;cursor:pointer}
+.tile b{font-size:19px;display:block;margin:8px 0 3px}.tile small{color:#9aa7c7}.ico{font-size:26px}
+.t-cyan{box-shadow:inset 0 0 0 1px rgba(34,211,238,.25)}.t-lime{box-shadow:inset 0 0 0 1px rgba(163,230,53,.25)}.t-violet{box-shadow:inset 0 0 0 1px rgba(167,139,250,.3)}.t-pink{box-shadow:inset 0 0 0 1px rgba(244,114,182,.3)}
+.upload{width:100%;margin:14px 0;border:2px dashed #22d3ee;background:rgba(34,211,238,.06);color:#fff;border-radius:20px;padding:20px;font:inherit;text-align:left;cursor:pointer}
+.upload b{font-size:20px}.upload p{color:#9aa7c7;margin:5px 0 0}
+h2{letter-spacing:.14em;font-size:13px;color:#9aa7c7;margin:24px 0 10px}
+.proj{display:flex;align-items:center;gap:12px;background:#101830;border:1px solid #263154;border-radius:18px;padding:14px;margin:10px 0}
+.proj .meta{flex:1;min-width:0}.proj b{font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.proj small{color:#9aa7c7}
+.play{width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#bef264,#65a30d);font-size:22px;cursor:pointer;flex:none}
+.iconbtn{background:#1a2447;color:#fff;border:1px solid #2c3a68;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.new{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:linear-gradient(135deg,#bef264,#84cc16);color:#162006;border:0;border-radius:999px;padding:17px 30px;font:800 19px 'Plus Jakarta Sans';box-shadow:0 12px 34px rgba(132,204,22,.35);cursor:pointer;z-index:5}
+.hidden{display:none!important}.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top b{flex:1;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:8px;margin:10px 0}.tab{flex:1;padding:12px;border-radius:13px;border:1px solid #2c3a68;background:#101830;color:#cbd5f5;font:800 16px inherit;cursor:pointer}.tab.on{background:#164e63;color:#fff}
+.bigplay{flex:1.3;background:linear-gradient(135deg,#bef264,#65a30d);color:#162006;border:0}
+.ai{background:linear-gradient(135deg,#fb7185,#f97316);color:#fff;border:0}
+.editorbox{background:#0a1022;border:1px solid #263154;border-radius:18px;overflow:hidden}
+.chrome{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#111a36;color:#9aa7c7;font-size:13px}.dot{width:11px;height:11px;border-radius:50%}
+textarea{width:100%;height:52vh;background:#0a1022;color:#e6edff;border:0;outline:0;padding:14px;font:14px/1.55 'JetBrains Mono',monospace;resize:none;tab-size:2}
+.symbols{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#0d1530}.symbols button{flex:none;background:#1a2447;color:#fff;border:1px solid #2c3a68;border-radius:9px;padding:8px 12px;font-family:'JetBrains Mono'}
+iframe{width:100%;height:58vh;border:1px solid #263154;border-radius:18px;background:#fff}
+.console{background:#05080f;border:1px solid #263154;border-radius:14px;padding:12px;font:13px 'JetBrains Mono';white-space:pre-wrap;max-height:160px;overflow:auto;margin-top:10px;color:#a5f3fc}
+.toast{position:fixed;left:16px;right:16px;bottom:96px;background:#1e293b;border:1px solid #475569;padding:14px;border-radius:14px;z-index:9}
+.menu{position:fixed;inset:auto 16px 96px 16px;background:#111a36;border:1px solid #2c3a68;border-radius:18px;padding:10px;z-index:8}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:14px;font:600 16px inherit;cursor:pointer}
+.saved{color:#a3e635;font-size:13px}
+</style></head><body>
+<div class="wrap">
+<section id="home">
+<h1>Code<span>.</span> Play<span>.</span></h1><p class="sub">Make a project in one tap. Write code. Tap Play. No folders, no setup.</p>
+<div class="grid" id="templates"></div>
+<button class="upload" id="uploadBtn"><b>⬆ Upload a code file</b><p>Pick a .html, .htm, .txt, .js or .css file — up to 15 MB. No copy-paste needed. It becomes a project, ready for Play.</p></button>
+<input type="file" id="file" accept=".html,.htm,.txt,.js,.css,text/html,text/plain" class="hidden">
+<h2>ALL PROJECTS</h2><div id="list"></div>
+<button class="new" id="newBtn">+ New project</button>
+</section>
+<section id="edit" class="hidden">
+<div class="top"><button class="iconbtn" id="back">←</button><b id="pname"></b><span class="saved" id="saved">Saved</span><button class="iconbtn" id="menuBtn">•••</button></div>
+<div class="tabs"><button class="tab on" id="tabCode">&lt;/&gt; Code</button><button class="tab bigplay" id="playBtn">▶ Play</button><button class="tab ai" id="aiBtn">Ask AI</button></div>
+<div id="codePane"><div class="editorbox"><div class="chrome"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#facc15"></span><span class="dot" style="background:#a3e635"></span><span id="fname">index.html</span><span>HTML</span></div>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="symbols" id="symbols"></div></div></div>
+<div id="prevPane" class="hidden"><iframe id="frame" sandbox="allow-scripts allow-modals"></iframe><div class="console" id="console">Console ready.</div></div>
+</section></div>
+<div id="menu" class="menu hidden"></div><div id="toast" class="toast hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+const TEMPLATES=[
+{name:'Blank page',desc:'Start from scratch',ico:'📄',cls:'t-cyan',code:`<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body>\n<h1>Hello!</h1>\n<p>I made this.</p>\n</body>\n</html>`},
+{name:'Button counter',desc:'Your first button',ico:'👆',cls:'t-lime',code:`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:40px">\n<h1 id="n">0</h1>\n<button onclick="n.textContent=+n.textContent+1" style="font-size:24px;padding:14px 28px">Tap me</button>\n<script>console.log('Counter ready!')<\/script></body></html>`},
+{name:'Catch the star',desc:'A tiny game',ico:'🎮',cls:'t-violet',code:`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;background:#111;color:#fff">\n<h2>Score: <span id="s">0</span></h2>\n<button id="star" style="font-size:60px;background:none;border:0;position:absolute;left:40%;top:40%">⭐</button>\n<script>let s=0;star.onclick=()=>{s++;document.getElementById('s').textContent=s;star.style.left=Math.random()*80+'%';star.style.top=20+Math.random()*60+'%'}<\/script></body></html>`},
+{name:'Colour changer',desc:'Tap, colour pops',ico:'🎨',cls:'t-pink',code:`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:50px">\n<h1>Tap the button</h1>\n<button onclick="document.body.style.background='hsl('+Math.random()*360+',80%,70%)'" style="font-size:22px;padding:14px 26px">Change colour</button>\n</body></html>`}];
+let projects=[],current=null,db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('coding-app',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function tx(mode,fn){return new Promise((res,rej)=>{const t=db.transaction('projects',mode),s=t.objectStore('projects'),q=fn(s);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+const getAll=()=>tx('readonly',s=>s.getAll()),put=p=>tx('readwrite',s=>s.put(p)),del=id=>tx('readwrite',s=>s.delete(id));
+function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3600)}
+function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+async function load(){await openDB();projects=await getAll();
+ if(!projects.length){for(const t of [TEMPLATES[0],TEMPLATES[1]]){const p={id:Date.now()+Math.random(),name:t.name==='Blank page'?'My First Page':t.name,code:t.code,edited:Date.now()};await put(p);projects.push(p)}}
+ render()}
+function render(){$('templates').innerHTML=TEMPLATES.map((t,i)=>`<button class="tile ${t.cls}" data-t="${i}"><span class="ico">${t.ico}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>create(TEMPLATES[b.dataset.t].name,TEMPLATES[b.dataset.t].code));
+ projects.sort((a,b)=>b.edited-a.edited);
+ $('list').innerHTML=projects.map(p=>`<div class="proj"><div class="meta"><b>${esc(p.name)}</b><small>${p.code.split('\n').length} lines · ${fmtSize(p.code.length)} · ${new Date(p.edited).toLocaleDateString()}</small></div><button class="play" data-play="${p.id}">▶</button><button class="iconbtn" data-menu="${p.id}">•••</button></div>`).join('')||'<p class="sub">No projects yet. Tap + New project.</p>';
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{openProj(b.dataset.play);play()});
+ document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>showMenu(b.dataset.menu))}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function create(name,code){const p={id:Date.now()+''+Math.random(),name:name||'My Project',code:code||TEMPLATES[0].code,edited:Date.now()};await put(p);projects.push(p);openProj(p.id)}
+function openProj(id){current=projects.find(p=>String(p.id)===String(id));if(!current)return;$('home').classList.add('hidden');$('edit').classList.remove('hidden');$('pname').textContent=current.name;$('code').value=current.code;showCode()}
+function showCode(){$('codePane').classList.remove('hidden');$('prevPane').classList.add('hidden');$('tabCode').classList.add('on')}
+let saveT;$('code').addEventListener('input',()=>{if(!current)return;current.code=$('code').value;current.edited=Date.now();$('saved').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(async()=>{await put(current);$('saved').textContent='Saved'},current.code.length>200000?1200:350)});
+function play(){if(!current)return;current.code=$('code').value;put(current);$('codePane').classList.add('hidden');$('prevPane').classList.remove('hidden');$('tabCode').classList.remove('on');$('console').textContent='';
+ const hook=`<script>['log','warn','error'].forEach(k=>{const o=console[k];console[k]=(...a)=>{parent.postMessage({t:'console',m:a.join(' ')},'*');o(...a)}});window.onerror=e=>parent.postMessage({t:'console',m:'Error: '+e},'*')<\/script>`;
+ let html=current.code;html=html.includes('<head>')?html.replace('<head>','<head>'+hook):hook+html;
+ $('frame').srcdoc=html}
+window.addEventListener('message',e=>{if(e.data&&e.data.t==='console')$('console').textContent+=e.data.m+'\n'});
+$('playBtn').onclick=play;$('tabCode').onclick=showCode;$('back').onclick=()=>{$('edit').classList.add('hidden');$('home').classList.remove('hidden');render()};
+$('newBtn').onclick=()=>create('My Project',TEMPLATES[0].code);
+$('aiBtn').onclick=async()=>{if(!current)return;if(current.code.length>200000){toast('This project is too big to copy to Gemini. Ask about a small part of the code instead.');return}
+ const text='I am a beginner learning to code. Please explain this code simply and help me improve it:\n\n'+current.code;
+ try{if(window.AndroidBridge)AndroidBridge.copy(text);else await navigator.clipboard.writeText(text);toast('Code copied. Paste it in Gemini and ask your question.')}catch(e){toast('Open Gemini and paste your code there.')}
+ setTimeout(()=>window.open('https://gemini.google.com/','_blank'),450)};
+$('symbols').innerHTML=['<','>','/','=','"','(',')','{','}',';','.',':','#','+','-','*','!','?'].map(s=>`<button>${s}</button>`).join('');
+document.querySelectorAll('#symbols button').forEach(b=>b.onclick=()=>{const t=$('code'),s=t.selectionStart;t.setRangeText(b.textContent,s,t.selectionEnd,'end');t.focus();t.dispatchEvent(new Event('input'))});
+function showMenu(id){const p=projects.find(x=>String(x.id)===String(id))||current;if(!p)return;const m=$('menu');m.classList.remove('hidden');
+ m.innerHTML=`<button data-a="open">Open</button><button data-a="rename">Rename</button><button data-a="dup">Duplicate</button><button data-a="del">Delete</button><button data-a="close">Close</button>`;
+ m.querySelectorAll('button').forEach(b=>b.onclick=async()=>{m.classList.add('hidden');const a=b.dataset.a;
+  if(a==='open')openProj(p.id);if(a==='rename'){const n=prompt('Project name',p.name);if(n){p.name=n;p.edited=Date.now();await put(p);$('pname').textContent=n;render()}}
+  if(a==='dup'){const c={...p,id:Date.now()+''+Math.random(),name:p.name+' copy',edited:Date.now()};await put(c);projects.push(c);render();toast('Duplicated')}
+  if(a==='del'&&confirm('Delete "'+p.name+'"?')){await del(p.id);projects=projects.filter(x=>x!==p);$('edit').classList.add('hidden');$('home').classList.remove('hidden');render()}})}
+$('menuBtn').onclick=()=>showMenu(current&&current.id);
+$('uploadBtn').onclick=()=>$('file').click();
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>15*1048576){toast('"'+f.name+'" is too big ('+fmtSize(f.size)+'). Please pick a file under 15 MB.');return}
+ if(!/\.(html?|txt|js|css)$/i.test(f.name)){toast('Please pick a .html, .txt, .js or .css file.');return}
+ let text=await f.text();if(!text.trim()){toast('That file is empty.');return}
+ if(/\.js$/i.test(f.name))text='<!DOCTYPE html><html><body><script>\n'+text+'\n<\/script></body></html>';
+ if(/\.css$/i.test(f.name))text='<!DOCTYPE html><html><head><style>\n'+text+'\n</style></head><body><h1>Styled page</h1></body></html>';
+ await create(f.name.replace(/\.[^.]+$/,''),text);toast('Uploaded. Tap Play to run it.')});
+load();
+</script></body></html>
