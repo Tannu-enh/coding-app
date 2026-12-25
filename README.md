@@ -2,7 +2,6 @@
 
 A beginner-friendly coding app for Android. No folders, no setup, no commands.
 
-![Icon](icon-512.png)
 
 ## Features
 - Projects listed one by one — tap **+ New project**, start writing in one tap
